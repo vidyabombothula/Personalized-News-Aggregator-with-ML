@@ -1,0 +1,24 @@
+
+<div class="cards">
+{% for a in articles %}
+    <article class="card">
+        {% if a.urlToImage %}<img src="{{ a.urlToImage }}" alt="">{% endif %}
+        <div class="card-content">
+            <h3>{{ a.title }}</h3>
+            <p class="muted">{{ a.source }} · {{ a.published_at|date:"M d, H:i" }}</p>
+            <p>{{ a.description|default_if_none:"" }}</p>
+            <div class="badges">
+                {% if a.topic %}<span class="badge">#{{ a.topic }}</span>{% endif %}
+                {% if a.sentiment %}<span class="badge sentiment {{ a.sentiment }}">{{ a.sentiment|upper }}</span>{% endif %}
+            </div>
+        </div>
+        <div class="actions">
+            <a class="btn" href="{% url 'track_click' a.id %}" target="_blank" rel="noopener">Read</a>
+            {% if user.is_authenticated %}
+                <a class="btn secondary" href="{% url 'bookmark_toggle' a.id %}">Bookmark</a>
+            {% endif %}
+            <a class="btn secondary" target="_blank" href="https://twitter.com/intent/tweet?text={{ a.title|urlencode }}&url={{ a.url|urlencode }}">Share</a>
+        </div>
+    </article>
+{% endfor %}
+</div>

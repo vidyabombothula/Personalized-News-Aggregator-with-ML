@@ -1,0 +1,31 @@
+
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; background:#0f0f12; color:#eaeaea; }
+a { color:#93c5fd; text-decoration:none; }
+.navbar { display:flex; gap:16px; align-items:center; padding:12px 20px; background:#15151b; border-bottom:1px solid #262632; position:sticky; top:0; }
+.brand a { font-weight:700; font-size:18px; color:#fff; }
+nav a { margin-left:16px; }
+.search { display:flex; gap:8px; flex:1; max-width:700px; }
+.search input, .search select { padding:8px 10px; border-radius:10px; border:1px solid #2b3242; background:#0f131a; color:#eaeaea; }
+.container { max-width:1100px; margin:0 auto; padding:20px; }
+h1 { margin: 10px 0 20px; }
+.cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+.card { background:#141820; border:1px solid #202736; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+.card img { width:100%; height:160px; object-fit:cover; }
+.card-content { padding:12px 14px; flex:1; }
+.muted { color:#9aa1ad; font-size:12px; margin-bottom:8px; }
+.badges { display:flex; gap:8px; margin-top:8px; }
+.badge { font-size:11px; padding:4px 8px; border-radius:999px; background:#243041; color:#cbd5e1; border:1px solid #324862; }
+.badge.sentiment.pos { background:#1f3d2b; border-color:#295c3d; color:#cdebcf; }
+.badge.sentiment.neu { background:#2b2b35; border-color:#3a3a48; color:#d3d3df; }
+.badge.sentiment.neg { background:#3d1f1f; border-color:#5c2929; color:#f0cccc; }
+.actions { display:flex; gap:8px; padding:12px; }
+.btn { display:inline-block; padding:10px 14px; border-radius:10px; background:#334155; color:#e5e7eb; text-align:center; border:1px solid #475569; }
+.btn.secondary { background:#1f2937; }
+.btn:hover { background:#3b82f6; color:#fff; }
+.btn.wide { width:100%; margin-top:16px; }
+.footer { text-align:center; padding:16px; color:#9aa1ad; }
+.trending { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+.form p { background:#141820; padding:10px; border-radius:10px; border:1px solid #262632; }
+input[type="text"], input[type="password"], textarea { width:100%; padding:8px; border-radius:8px; border:1px solid #2b3242; background:#0f131a; color:#eaeaea; }
+input[type="checkbox"] { transform: scale(1.2); margin-right:8px; }

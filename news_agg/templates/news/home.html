@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<section class="trending">
+    <strong>Trending:</strong>
+    {% for t in trending %}
+        <span class="badge">#{{ t.topic }} ({{ t.c }})</span>
+    {% empty %}
+        <span class="muted">No data yet</span>
+    {% endfor %}
+</section>
+
+<div id="feed">
+    {% include 'news/_cards.html' %}
+</div>
+
+{% if has_next %}
+    <button id="loadMore" class="btn wide" data-next="{{ next_page }}">Load more</button>
+{% endif %}
+{% endblock %}

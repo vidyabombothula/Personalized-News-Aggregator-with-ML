@@ -1,0 +1,10 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Your Preferences</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form">{{ form.as_p }}</div>
+    <button class="btn" type="submit">Save</button>
+</form>
+{% endblock %}

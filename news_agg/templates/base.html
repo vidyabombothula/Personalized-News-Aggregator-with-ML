@@ -1,0 +1,46 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Personalized News Aggregator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script defer src="/static/js/infinite.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand"><a href="/">📰 News ML</a></div>
+        <form class="search" action="/" method="get">
+            <input type="text" name="q" placeholder="Search news..." value="{{ request.GET.q }}">
+            <select name="category">
+                <option value="">All categories</option>
+                {% for c in categories %}
+                    <option value="{{ c.name }}" {% if request.GET.category == c.name %}selected{% endif %}>{{ c.name|title }}</option>
+                {% endfor %}
+            </select>
+            <select name="sentiment">
+                <option value="">Any sentiment</option>
+                <option value="pos" {% if request.GET.sentiment == 'pos' %}selected{% endif %}>Positive</option>
+                <option value="neu" {% if request.GET.sentiment == 'neu' %}selected{% endif %}>Neutral</option>
+                <option value="neg" {% if request.GET.sentiment == 'neg' %}selected{% endif %}>Negative</option>
+            </select>
+            <button class="btn" type="submit">Filter</button>
+        </form>
+        <nav>
+            {% if user.is_authenticated %}
+                <a href="{% url 'preferences' %}">Preferences</a>
+                <a href="{% url 'bookmarks' %}">Bookmarks</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">Built with Django, Pandas, scikit‑learn, and VADER.</footer>
+</body>
+</html>
